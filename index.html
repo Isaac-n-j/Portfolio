@@ -10,15 +10,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#E3E8E0; --panel:#D5DDD2; --ink:#1B2A25; --mute:#52645C;
-  --line:#9FB0A6; --water:#1A5FB4; --marker:#D4450C;
+  --paper:#ECE8F1; --panel:#DDD6E8; --ink:#221A2E; --mute:#5C5070;
+  --line:#B3A8C8; --water:#500082; --marker:#7A2DB5; --brand:#500082;
   --head:'Familjen Grotesk','Helvetica Neue',Arial,sans-serif;
   --body:'Source Serif 4',Georgia,'Times New Roman',serif;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--paper:#15211D;--panel:#1D2D27;--ink:#DDE6E0;--mute:#9DB0A6;--line:#3E554B;--water:#6FA8F0;--marker:#FF7A45}
+  :root:not([data-theme="light"]){--paper:#1A1226;--panel:#261A37;--ink:#E9E3F1;--mute:#B4A6C9;--line:#4A3B64;--water:#BC91F2;--marker:#CBA0FF;--brand:#5E2A96}
 }
-:root[data-theme="dark"]{--paper:#15211D;--panel:#1D2D27;--ink:#DDE6E0;--mute:#9DB0A6;--line:#3E554B;--water:#6FA8F0;--marker:#FF7A45}
+:root[data-theme="dark"]{--paper:#1A1226;--panel:#261A37;--ink:#E9E3F1;--mute:#B4A6C9;--line:#4A3B64;--water:#BC91F2;--marker:#CBA0FF;--brand:#5E2A96}
 *{box-sizing:border-box}
 html{scroll-padding-top:1rem}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
@@ -50,6 +50,12 @@ main{padding:0 clamp(1.25rem,4vw,3.5rem) 4rem}
 .links{display:flex;flex-wrap:wrap;gap:.75rem}
 .links a{font:500 .95rem var(--head);color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:.5rem .9rem;border-radius:2px;background:var(--paper)}
 .links a:hover{background:var(--ink);color:var(--paper)}
+.affil{display:inline-flex;align-items:baseline;gap:.9rem;margin-bottom:1.75rem;padding:.55rem .95rem;background:var(--brand);color:#fff;border:1px solid transparent;border-radius:2px;font:700 1.05rem var(--head)}
+.affil{flex-wrap:wrap;row-gap:.2rem}
+.affil span{font-weight:500;font-size:.9rem;color:rgba(255,255,255,.85)}
+.affil a{color:#fff;font-weight:500;font-size:.9rem;padding-left:.9rem;border-left:1px solid rgba(255,255,255,.4)}
+.affil a:hover{color:#fff;text-decoration-thickness:2px}
+.hero h1{color:var(--water)}
 .theme{position:absolute;top:1.25rem;right:0;font:500 .8rem var(--head);background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:.35rem .6rem;cursor:pointer;border-radius:2px}
 
 /* Sections */
@@ -117,11 +123,11 @@ footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:v
   <header class="hero">
     <button class="theme" type="button" id="theme">Switch theme</button>
     <svg id="contours" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="affil">Williams College<span>Class of 2029</span><a href="mailto:inj1@williams.edu">inj1@williams.edu</a></div>
     <h1>Isaac<br>Judson</h1>
     <p class="lede">Economics and psychology at Williams. I turn messy real-world workflows into systems, and I value companies using AI-assisted analysis.</p>
     <div class="links">
       <a href="https://drive.google.com/open?id=1kSi8tTTQyJvtJps5Cj6l92uACt8cUKcE">Resume (PDF)</a>
-      <a href="mailto:inj1@williams.edu">Email</a>
       <a href="https://www.linkedin.com/in/isaacjudson2007">LinkedIn</a>
     </div>
   </header>
@@ -226,7 +232,7 @@ footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:v
     </ul>
   </section>
 
-  <footer>Portfolio, November 2026. <a href="#top">Back to top</a></footer>
+  <footer>Portfolio, November 2026. <a href="mailto:inj1@williams.edu">inj1@williams.edu</a> &nbsp; <a href="#top">Back to top</a></footer>
 </main>
 </div>
 
