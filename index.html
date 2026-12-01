@@ -1,700 +1,271 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Isaac Judson — Portfolio</title>
-  <meta name="description" content="Economics and psychology at Williams. Selected operational, investment, and policy work." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
-    rel="stylesheet"
-  />
-
-  <style>
-    :root {
-      --bg: #FAF8F5;
-      --surface: #FFFFFF;
-      --surface-subtle: #F4F1EB;
-      --text: #121E31;
-      --text-muted: #4A5568;
-      --accent: #8C6A1D;
-      --accent-line: #B59242;
-      --border: #E2DDD3;
-      --border-strong: #C9C1B2;
-      --btn-bg: #121E31;
-      --btn-text: #FAF8F5;
-      --btn-hover: #213452;
-      --badge-bg: #F3EEE2;
-      --badge-text: #745614;
-
-      --font-serif: "Newsreader", Georgia, "Times New Roman", Times, serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0E1522;
-        --surface: #151F30;
-        --surface-subtle: #1B273B;
-        --text: #F1EFEA;
-        --text-muted: #A9B4C6;
-        --accent: #D6B25E;
-        --accent-line: #9D7E36;
-        --border: #253349;
-        --border-strong: #394C6A;
-        --btn-bg: #D6B25E;
-        --btn-text: #0E1522;
-        --btn-hover: #E3C479;
-        --badge-bg: #232D3F;
-        --badge-text: #DFC074;
-      }
-    }
-
-    :root[data-theme="dark"] {
-      --bg: #0E1522;
-      --surface: #151F30;
-      --surface-subtle: #1B273B;
-      --text: #F1EFEA;
-      --text-muted: #A9B4C6;
-      --accent: #D6B25E;
-      --accent-line: #9D7E36;
-      --border: #253349;
-      --border-strong: #394C6A;
-      --btn-bg: #D6B25E;
-      --btn-text: #0E1522;
-      --btn-hover: #E3C479;
-      --badge-bg: #232D3F;
-      --badge-text: #DFC074;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      margin: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      font-variant-numeric: tabular-nums;
-      transition: background-color 150ms ease, color 150ms ease;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem 3.5rem;
-    }
-
-    /* Header */
-    .site-header {
-      padding-bottom: 2.25rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 2.75rem;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .site-name {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 4.5vw, 2.5rem);
-      font-weight: 500;
-      line-height: 1.15;
-      letter-spacing: -0.015em;
-      color: var(--text);
-    }
-
-    .theme-toggle {
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      color: var(--text-muted);
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      padding: 0.35rem 0.65rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 150ms ease, color 150ms ease;
-    }
-
-    .theme-toggle:hover {
-      border-color: var(--accent-line);
-      color: var(--text);
-    }
-
-    .tagline {
-      margin: 0 0 1.35rem;
-      font-size: 1.02rem;
-      line-height: 1.55;
-      color: var(--text-muted);
-      max-width: 62ch;
-    }
-
-    .header-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem 1.5rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    .header-links a {
-      color: var(--text);
-      border-bottom: 1px solid var(--accent-line);
-      padding-bottom: 1px;
-      transition: color 150ms ease, border-color 150ms ease;
-    }
-
-    .header-links a:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* Section labels */
-    .section {
-      margin-bottom: 2.75rem;
-    }
-
-    .section-label {
-      margin: 0 0 1rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    /* Featured Work Card */
-    .featured-card {
-      position: relative;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent-line);
-      border-radius: 4px;
-      padding: clamp(1.5rem, 3.5vw, 2.25rem);
-      transition: border-color 150ms ease, background-color 150ms ease;
-    }
-
-    .featured-card:hover {
-      border-color: var(--border-strong);
-      border-top-color: var(--accent);
-    }
-
-    .featured-title {
-      margin: 0 0 0.75rem;
-      font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 3vw, 1.75rem);
-      font-weight: 500;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-      color: var(--text);
-    }
-
-    .featured-summary {
-      margin: 0 0 1.5rem;
-      font-size: 0.98rem;
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.75rem;
-      padding: 1rem 0;
-      margin: 0 0 1.4rem;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .stat {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-
-    .stat-value {
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
-      font-weight: 600;
-      line-height: 1.2;
-      color: var(--text);
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      line-height: 1.35;
-      color: var(--text-muted);
-    }
-
-    .ai-note {
-      margin: 0 0 1.6rem;
-      padding-left: 0.9rem;
-      border-left: 2px solid var(--accent-line);
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--text-muted);
-    }
-
-    .ai-note strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background-color: var(--btn-bg);
-      color: var(--btn-text);
-      font-size: 0.875rem;
-      font-weight: 500;
-      padding: 0.65rem 1.15rem;
-      border-radius: 3px;
-      transition: background-color 150ms ease;
-    }
-
-    .featured-card:hover .btn-primary,
-    .btn-primary:hover {
-      background-color: var(--btn-hover);
-    }
-
-    /* Stretched link makes the full card clickable without nesting links */
-    .stretched-link::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-
-    /* Two Medium Cards */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-
-    .work-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1.4rem 1.45rem;
-      transition: border-color 150ms ease;
-    }
-
-    .work-card:hover {
-      border-color: var(--accent-line);
-    }
-
-    .card-title {
-      margin: 0 0 0.65rem;
-      font-family: var(--font-serif);
-      font-size: 1.22rem;
-      font-weight: 500;
-      line-height: 1.3;
-      color: var(--text);
-    }
-
-    .rating-pill {
-      display: inline-block;
-      align-self: flex-start;
-      margin-bottom: 0.7rem;
-      padding: 0.2rem 0.55rem;
-      background-color: var(--badge-bg);
-      color: var(--badge-text);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      border-radius: 2px;
-    }
-
-    .card-body {
-      margin: 0 0 0.85rem;
-      font-size: 0.89rem;
-      line-height: 1.55;
-      color: var(--text-muted);
-    }
-
-    .valuation-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 0 0 0.9rem;
-      font-size: 0.83rem;
-    }
-
-    .valuation-table th,
-    .valuation-table td {
-      padding: 0.32rem 0;
-      border-bottom: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .valuation-table th {
-      text-align: left;
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-
-    .valuation-table td {
-      text-align: right;
-      font-weight: 500;
-    }
-
-    .valuation-table tr:last-child th,
-    .valuation-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .card-meta-line {
-      margin: 0 0 1.15rem;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      color: var(--text-muted);
-    }
-
-    .card-links {
-      margin-top: auto;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
-
-    .card-link {
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      transition: opacity 150ms ease;
-    }
-
-    .card-link:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .card-link-secondary {
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Writing Section (compact and quiet) */
-    .writing-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .writing-list li {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .writing-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.72rem 0.25rem;
-      transition: background-color 150ms ease;
-    }
-
-    .writing-row:hover {
-      background-color: var(--surface-subtle);
-    }
-
-    .writing-main {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.2rem 0.65rem;
-      min-width: 0;
-    }
-
-    .writing-title {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    .writing-desc {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .writing-arrow {
-      flex-shrink: 0;
-      font-size: 0.9rem;
-      color: var(--accent);
-      transition: transform 150ms ease;
-    }
-
-    .writing-row:hover .writing-arrow {
-      transform: translateX(3px);
-    }
-
-
-    .mini-bars{margin:0 0 .9rem;display:grid;gap:.45rem}
-    .mini-bar{display:grid;grid-template-columns:5.2rem 1fr 2.9rem;align-items:center;gap:.6rem;font-size:.8rem;color:var(--text-muted)}
-    .mini-track{height:8px;background:var(--surface-subtle);border-radius:2px;overflow:hidden}
-    .mini-fill{display:block;height:100%;background:var(--accent-line)}
-    .mini-bar b{text-align:right;font-weight:500;color:var(--text)}
-    .stats-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .note-row{margin:0;padding:.72rem .25rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:.9rem;color:var(--text-muted)}
-    .note-row strong{color:var(--text);font-weight:500}
-
-    /* Footer */
-    .site-footer {
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .site-footer p {
-      margin: 0;
-    }
-
-    /* Responsive */
-    @media (max-width: 640px) {
-      .card-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .stats-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem 0.75rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .header-top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.65rem;
-      }
-
-      .writing-row {
-        align-items: center;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaac Judson — Portfolio</title>
+<meta name="description" content="Economics and psychology at Williams. Selected operational, investment, and policy work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E3E8E0; --panel:#D5DDD2; --ink:#1B2A25; --mute:#52645C;
+  --line:#9FB0A6; --water:#1A5FB4; --marker:#D4450C;
+  --head:'Familjen Grotesk','Helvetica Neue',Arial,sans-serif;
+  --body:'Source Serif 4',Georgia,'Times New Roman',serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#15211D;--panel:#1D2D27;--ink:#DDE6E0;--mute:#9DB0A6;--line:#3E554B;--water:#6FA8F0;--marker:#FF7A45}
+}
+:root[data-theme="dark"]{--paper:#15211D;--panel:#1D2D27;--ink:#DDE6E0;--mute:#9DB0A6;--line:#3E554B;--water:#6FA8F0;--marker:#FF7A45}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--water);text-underline-offset:3px}
+a:hover{color:var(--marker)}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+.shell{display:grid;grid-template-columns:15rem minmax(0,1fr);max-width:78rem;margin:0 auto}
+
+/* Layer control */
+.layers{position:sticky;top:0;align-self:start;height:100vh;padding:2rem 1.5rem;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:1.25rem}
+.layers h2{font-size:1rem;font-weight:700}
+.layers p{margin:0;font-size:.875rem;color:var(--mute);line-height:1.45}
+.layers label{display:flex;gap:.65rem;align-items:flex-start;font:500 .95rem/1.3 var(--head);cursor:pointer;padding:.35rem 0}
+.layers input{appearance:none;flex:none;width:1.1rem;height:1.1rem;margin-top:.05rem;border:2px solid var(--ink);border-radius:50%;background:transparent;cursor:pointer}
+.layers input:checked{background:var(--marker);border-color:var(--marker);box-shadow:inset 0 0 0 3px var(--panel)}
+.layers button{margin-top:auto;font:500 .875rem var(--head);background:none;color:var(--ink);border:1px solid var(--ink);padding:.5rem .75rem;cursor:pointer;border-radius:2px}
+.layers button:hover{background:var(--ink);color:var(--paper)}
+
+main{padding:0 clamp(1.25rem,4vw,3.5rem) 4rem}
+
+/* Hero */
+.hero{position:relative;padding:5rem 0 3.5rem;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;color:var(--water);opacity:.5}
+.hero svg path{fill:none;stroke:currentColor;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hero svg path:nth-child(5n){stroke-width:2;opacity:1}
+.hero h1{font-size:clamp(3.5rem,11vw,8rem);font-weight:700;letter-spacing:-.045em;line-height:.9}
+.hero .lede{max-width:34rem;margin:1.75rem 0 1.5rem;font-size:1.25rem;line-height:1.5}
+.links{display:flex;flex-wrap:wrap;gap:.75rem}
+.links a{font:500 .95rem var(--head);color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:.5rem .9rem;border-radius:2px;background:var(--paper)}
+.links a:hover{background:var(--ink);color:var(--paper)}
+.theme{position:absolute;top:1.25rem;right:0;font:500 .8rem var(--head);background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:.35rem .6rem;cursor:pointer;border-radius:2px}
+
+/* Sections */
+section{padding:3rem 0 0}
+section[hidden]{display:none}
+.sec-title{font-size:1.1rem;font-weight:700;color:var(--mute);padding-bottom:.6rem;border-bottom:2px solid var(--ink);margin-bottom:2rem}
+article{margin-bottom:3rem;max-width:44rem}
+article h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:.4rem}
+.verdict{font:700 1.05rem var(--head);color:var(--marker);margin:0 0 1rem}
+article p{margin:.75rem 0}
+.judg{border-left:3px solid var(--marker);padding-left:1rem;margin-top:1.25rem}
+.pdfs{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:1rem;font-family:var(--head);font-weight:500}
+
+/* Attribute tables */
+table{border-collapse:collapse;width:100%;max-width:36rem;margin:1rem 0;font:500 .95rem/1.3 var(--head)}
+th,td{text-align:left;padding:.55rem .75rem;border:1px solid var(--line)}
+th{background:var(--panel);font-weight:500;color:var(--mute);width:58%}
+td{font-variant-numeric:tabular-nums}
+caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--mute);padding-bottom:.35rem}
+
+/* Bars */
+.bars{margin:1.25rem 0;max-width:36rem;font-family:var(--head);font-weight:500}
+.bar{display:grid;grid-template-columns:5.5rem 1fr 3.5rem;gap:.75rem;align-items:center;margin:.4rem 0}
+.bar i{display:block;height:1.1rem;background:var(--water);width:var(--w)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Facts row for fellowship */
+.facts{display:flex;flex-wrap:wrap;gap:0;margin:1rem 0;border:1px solid var(--line);max-width:36rem}
+.facts div{flex:1 1 7rem;padding:.75rem 1rem;border-right:1px solid var(--line);font:500 .85rem/1.3 var(--head);color:var(--mute)}
+.facts div:last-child{border-right:0}
+.facts strong{display:block;font-size:1.4rem;color:var(--ink)}
+ul.plain{list-style:none;padding:0;margin:0;max-width:44rem}
+ul.plain li{padding:.9rem 0;border-bottom:1px solid var(--line)}
+ul.plain small{display:block;color:var(--mute);font-size:.9rem}
+footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mute);font:500 .85rem var(--head)}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+@media (max-width:52rem){
+  .shell{display:block}
+  .layers{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:1rem 1.25rem;flex-direction:row;flex-wrap:wrap;gap:.25rem 1.25rem;align-items:center}
+  .layers p{display:none}
+  .layers button{margin:0}
+  .hero{padding-top:4rem}
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <!-- 1. Header -->
-    <header class="site-header">
-      <div class="header-top">
-        <h1 class="site-name">Isaac Judson</h1>
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Toggle color mode"
-        >
-          Dark mode
-        </button>
+<div class="shell">
+
+<nav class="layers" aria-label="Show or hide sections">
+  <h2>Layers</h2>
+  <p>Toggle sections on and off, the way a map is read.</p>
+  <label><input type="checkbox" data-layer="featured" checked>Featured work</label>
+  <label><input type="checkbox" data-layer="analysis" checked>Investment, policy and data</label>
+  <label><input type="checkbox" data-layer="writing" checked>Writing</label>
+  <label><input type="checkbox" data-layer="pm" checked>Product management</label>
+  <label><input type="checkbox" data-layer="also" checked>Also</label>
+  <button type="button" id="reset">Reset layers</button>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <button class="theme" type="button" id="theme">Switch theme</button>
+    <svg id="contours" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <h1>Isaac<br>Judson</h1>
+    <p class="lede">Economics and psychology at Williams. I turn messy real-world workflows into systems, and I value companies using AI-assisted analysis.</p>
+    <div class="links">
+      <a href="https://drive.google.com/open?id=1kSi8tTTQyJvtJps5Cj6l92uACt8cUKcE">Resume (PDF)</a>
+      <a href="mailto:inj1@williams.edu">Email</a>
+      <a href="https://www.linkedin.com/in/isaacjudson2007">LinkedIn</a>
+    </div>
+  </header>
+
+  <section data-layer="featured">
+    <h2 class="sec-title">Featured work</h2>
+    <article>
+      <h3>Geospatial Digital Twin and Water-Management Workflow</h3>
+      <p>Built an offline-first digital twin of an organic farm’s irrigation system with QGIS, GeoPackage, and QField, using AI as a technical tutor.</p>
+      <table>
+        <caption>Project attributes</caption>
+        <tr><th>Mapped layers</th><td>21</td></tr>
+        <tr><th>Recurring software cost</th><td>$0</td></tr>
+        <tr><th>Crop categories</th><td>7</td></tr>
+        <tr><th>Mobile sync</th><td>Offline</td></tr>
+      </table>
+      <p class="judg"><strong>AI judgment:</strong> AI sped up setup and troubleshooting but could not handle physical-world ambiguity or version-specific menus, and it over-built schemas that had to be cut back.</p>
+      <div class="pdfs"><a href="https://drive.google.com/open?id=1W1AOpGcDRtb1Xy8wKUPW_U862ULMOuEq">Read the memo (PDF)</a></div>
+    </article>
+  </section>
+
+  <section data-layer="analysis">
+    <h2 class="sec-title">Investment, policy and data analysis</h2>
+
+    <article>
+      <h3>Duolingo (DUOL): Investment Memo and Model</h3>
+      <p class="verdict">Avoid/Pass at $155.34</p>
+      <table>
+        <tr><th>Base-case value</th><td>$162.32</td></tr>
+        <tr><th>Probability-weighted</th><td>$167.89</td></tr>
+        <tr><th>Bear case</th><td>$87.83</td></tr>
+      </table>
+      <p>Trades at 45.1x FY26E EV to SBC-adjusted free cash flow.</p>
+      <div class="pdfs"><a href="https://drive.google.com/open?id=1STpEPZCE78jfpiSxlx2cwWac6R1DImgV">Memo (PDF)</a><a href="https://drive.google.com/open?id=1wPijEsIXqYPdmX-qiUs8qAmiGTkXn1PV">Model (Excel)</a></div>
+    </article>
+
+    <article>
+      <h3>Netflix (NFLX): Stock Pitch</h3>
+      <p class="verdict">Buy at ~$80, 3 to 5 year horizon</p>
+      <table>
+        <tr><th>DCF value (12.5% WACC)</th><td>~$87</td></tr>
+        <tr><th>5-year base case</th><td>$150</td></tr>
+        <tr><th>5-year range</th><td>$135 to $190</td></tr>
+      </table>
+      <p>Thesis: the market prices subscriber fears over compounding free cash flow. Williams Wrestling pitch, Jan to Feb 2026.</p>
+      <div class="pdfs"><a href="https://isaac-n-j.github.io/Portfolio/Netflix_NFLX_Stock_Pitch.pdf">Pitch (PDF)</a></div>
+    </article>
+
+    <article>
+      <h3>Mexico Monetary Policy Brief</h3>
+      <p class="verdict">7.00% to 6.50%, two conditional 25bp steps</p>
+      <table>
+        <tr><th>Slack persists, expectations stable</th><td>Cut 25bp</td></tr>
+        <tr><th>Core inflation or peso pressure</th><td>Pause cuts</td></tr>
+        <tr><th>Weak recovery, inflation easing</th><td>Verify transmission</td></tr>
+      </table>
+      <p>AS-AD analysis of informal-labor effects. Scenario inputs from a May 2026 course assignment, not a current policy call.</p>
+      <div class="pdfs"><a href="https://drive.google.com/open?id=1ruNukUmEPO_DwhH70AtCzZa9UBCdV-MH">Brief (PDF)</a></div>
+    </article>
+
+    <article>
+      <h3>Gun Ownership and Perceived Crime: Statistical Report</h3>
+      <p class="verdict">5,022 respondents, all five chi-square tests p &lt; .001</p>
+      <p>Share expecting <em>more crime</em> if more Americans owned guns:</p>
+      <div class="bars" role="img" aria-label="Urban 47.6 percent, suburban 42.1 percent, rural 25.3 percent">
+        <div class="bar"><span>Urban</span><i style="--w:47.6%"></i><b>47.6%</b></div>
+        <div class="bar"><span>Suburban</span><i style="--w:42.1%"></i><b>42.1%</b></div>
+        <div class="bar"><span>Rural</span><i style="--w:25.3%"></i><b>25.3%</b></div>
       </div>
-      <p class="tagline">
-        Economics and psychology at Williams. I turn messy real-world workflows into systems, and I value companies using AI-assisted analysis.
-      </p>
-      <nav class="header-links" aria-label="Primary links">
-        <a href="https://drive.google.com/open?id=1kSi8tTTQyJvtJps5Cj6l92uACt8cUKcE" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
-        <a href="mailto:inj1@williams.edu">Email</a>
-        <a href="https://www.linkedin.com/in/isaacjudson2007" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </nav>
-    </header>
+      <p>Stata cross-tabulations by community, education, age, military household, and gender. Shows association, not causation.</p>
+      <div class="pdfs"><a href="https://drive.google.com/file/d/1J9RaO1iEb7V0F_DucVhw4NMJDIRsYFrW/view">Report (PDF)</a></div>
+    </article>
+  </section>
 
-    <main>
-      <!-- 2. Featured Work -->
-      <section class="section" aria-labelledby="featured-heading">
-        <h2 class="section-label" id="featured-heading">Featured Work</h2>
-        <article class="featured-card">
-          <h3 class="featured-title">Geospatial Digital Twin and Water-Management Workflow</h3>
-          <p class="featured-summary">
-            Built an offline-first digital twin of an organic farm's irrigation system with QGIS, GeoPackage, and QField, using AI as a technical tutor.
-          </p>
+  <section data-layer="writing">
+    <h2 class="sec-title">Writing</h2>
+    <ul class="plain">
+      <li><a href="https://drive.google.com/open?id=1glV9B1R1U1XxWAr9t2uitpfRRtYWaesP">Cigarettes, Inc. and the Tobacco Project</a><small>History essay on corporate power, Hist 487</small></li>
+      <li><a href="https://drive.google.com/open?id=1ruNukUmEPO_DwhH70AtCzZa9UBCdV-MH">Mexico Monetary Policy Brief</a><small>Macroeconomics policy writing</small></li>
+    </ul>
+  </section>
 
-          <div class="stats-row" aria-label="Project metrics">
-            <div class="stat">
-              <span class="stat-value">21</span>
-              <span class="stat-label">mapped layers</span>
-            </div>
-            <div class="stat">
-              <span class="stat-value">$0</span>
-              <span class="stat-label">recurring software cost</span>
-            </div>
-            <div class="stat">
-              <span class="stat-value">7</span>
-              <span class="stat-label">crop categories</span>
-            </div>
-            <div class="stat">
-              <span class="stat-value">Offline</span>
-              <span class="stat-label">mobile sync</span>
-            </div>
-          </div>
+  <section data-layer="pm">
+    <h2 class="sec-title">Product management</h2>
+    <article>
+      <h3>Microsoft × MAP Foundation Fellowship: Xbox Play Anywhere</h3>
+      <div class="facts">
+        <div><strong>500+</strong>applicants</div>
+        <div><strong>5</strong>person team</div>
+        <div><strong>May–Sep 2026</strong>fellowship</div>
+      </div>
+      <p>Led customer pain-point research and competitive benchmarking across gaming platforms.</p>
+      <div class="pdfs"><a href="https://drive.google.com/file/d/1BY4trhOrE7VrKtdAylDWcKwohi3ALk8b/view">View slides</a></div>
+    </article>
+  </section>
 
-          <p class="ai-note">
-            <strong>AI judgment:</strong> AI sped up setup and troubleshooting but could not handle physical-world ambiguity or version-specific menus, and it over-built schemas that had to be cut back.
-          </p>
+  <section data-layer="also">
+    <h2 class="sec-title">Also</h2>
+    <ul class="plain">
+      <li><strong>NASA L’SPACE, Financial Researcher</strong> (Aug 2026 to present). Team proposal; details withheld as confidential.</li>
+    </ul>
+  </section>
 
-          <a
-            href="https://drive.google.com/open?id=1W1AOpGcDRtb1Xy8wKUPW_U862ULMOuEq"
-            class="btn-primary stretched-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read the memo (PDF) <span aria-hidden="true">&rarr;</span>
-          </a>
-        </article>
-      </section>
+  <footer>Portfolio, November 2026. <a href="#top">Back to top</a></footer>
+</main>
+</div>
 
-      <!-- 3. Two Medium Clickable Cards -->
-      <section class="section" aria-labelledby="analysis-heading">
-        <h2 class="section-label" id="analysis-heading">Investment, Policy &amp; Data Analysis</h2>
-        <div class="card-grid"><article class="work-card"><h3 class="card-title">Duolingo (DUOL): Investment Memo and Model</h3><span class="rating-pill">Avoid/Pass at $155.34</span><table class="valuation-table" aria-label="Duolingo valuation summary"><tbody><tr><th scope="row">Base-case value</th><td>$162.32</td></tr><tr><th scope="row">Probability-weighted</th><td>$167.89</td></tr><tr><th scope="row">Bear case</th><td>$87.83</td></tr></tbody></table><p class="card-meta-line">Trades at 45.1x FY26E EV to SBC-adjusted free cash flow.</p><div class="card-links"><a href="https://drive.google.com/open?id=1STpEPZCE78jfpiSxlx2cwWac6R1DImgV" class="card-link stretched-link" target="_blank" rel="noopener noreferrer">Memo (PDF) <span aria-hidden="true">&rarr;</span></a><a href="https://drive.google.com/open?id=1wPijEsIXqYPdmX-qiUs8qAmiGTkXn1PV" class="card-link card-link-secondary" target="_blank" rel="noopener noreferrer">Model (Excel) <span aria-hidden="true">&rarr;</span></a></div></article><article class="work-card"><h3 class="card-title">Netflix (NFLX): Stock Pitch</h3><span class="rating-pill">Buy at ~$80, 3 to 5 year horizon</span><table class="valuation-table" aria-label="Netflix valuation summary"><tbody><tr><th scope="row">DCF value (12.5% WACC)</th><td>~$87</td></tr><tr><th scope="row">5-year base case</th><td>$150</td></tr><tr><th scope="row">5-year range</th><td>$135 to $190</td></tr></tbody></table><p class="card-meta-line">Thesis: the market prices subscriber fears over compounding free cash flow. Williams Wrestling pitch, Jan to Feb 2026.</p><div class="card-links"><a href="Netflix_NFLX_Stock_Pitch.pdf" class="card-link stretched-link" target="_blank" rel="noopener noreferrer">Pitch (PDF) <span aria-hidden="true">&rarr;</span></a></div></article><article class="work-card"><h3 class="card-title">Mexico Monetary Policy Brief</h3><span class="rating-pill">7.00% to 6.50%, two conditional 25bp steps</span><table class="valuation-table" aria-label="Mexico decision rule"><tbody><tr><th scope="row">Slack persists, expectations stable</th><td>Cut 25bp</td></tr><tr><th scope="row">Core inflation or peso pressure</th><td>Pause cuts</td></tr><tr><th scope="row">Weak recovery, inflation easing</th><td>Verify transmission</td></tr></tbody></table><p class="card-meta-line">AS-AD analysis of informal-labor effects. Scenario inputs from a May 2026 course assignment, not a current policy call.</p><div class="card-links"><a href="https://drive.google.com/open?id=1ruNukUmEPO_DwhH70AtCzZa9UBCdV-MH" class="card-link stretched-link" target="_blank" rel="noopener noreferrer">Brief (PDF) <span aria-hidden="true">&rarr;</span></a></div></article><article class="work-card"><h3 class="card-title">Gun Ownership and Perceived Crime: Statistical Report</h3><span class="rating-pill">5,022 respondents, all five chi-square tests p &lt; .001</span><p class="card-meta-line" style="margin-bottom:.6rem">Share expecting <em>more crime</em> if more Americans owned guns:</p><div class="mini-bars" role="img" aria-label="Share selecting more crime by community type"><div class="mini-bar"><span>Urban</span><span class="mini-track"><span class="mini-fill" style="width:95.2%"></span></span><b>47.6%</b></div><div class="mini-bar"><span>Suburban</span><span class="mini-track"><span class="mini-fill" style="width:84.2%"></span></span><b>42.1%</b></div><div class="mini-bar"><span>Rural</span><span class="mini-track"><span class="mini-fill" style="width:50.6%"></span></span><b>25.3%</b></div></div><p class="card-meta-line">Stata cross-tabulations by community, education, age, military household, and gender. Shows association, not causation.</p><div class="card-links"><a href="https://drive.google.com/file/d/1J9RaO1iEb7V0F_DucVhw4NMJDIRsYFrW/view" class="card-link stretched-link" target="_blank" rel="noopener noreferrer">Report (PDF) <span aria-hidden="true">&rarr;</span></a></div></article></div>
-      </section>
+<script>
+(function(){
+  // Contour lines: two "hills" drawn as wobbling concentric rings.
+  var svg=document.getElementById('contours'),out='';
+  function ring(cx,cy,r,s){
+    var d='';
+    for(var i=0;i<=90;i++){
+      var a=i/90*Math.PI*2,
+          k=1+.18*Math.sin(3*a+s)+.1*Math.sin(5*a+s*2)+.06*Math.sin(9*a+s*3);
+      d+=(i?'L':'M')+(cx+Math.cos(a)*r*k*1.5).toFixed(1)+' '+(cy+Math.sin(a)*r*k*.8).toFixed(1);
+    }
+    return '<path pathLength="1" d="'+d+'Z"/>';
+  }
+  for(var r=18;r<=300;r+=19) out+=ring(760,190,r,1.3);
+  for(var q=18;q<=220;q+=19) out+=ring(130,350,q,4.1);
+  svg.innerHTML=out;
 
-      <!-- 4. Writing -->
-      <section class="section" aria-labelledby="writing-heading">
-        <h2 class="section-label" id="writing-heading">Writing</h2>
-        <ul class="writing-list">
-          <li>
-            <a
-              href="https://drive.google.com/open?id=1glV9B1R1U1XxWAr9t2uitpfRRtYWaesP"
-              class="writing-row"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="writing-main">
-                <span class="writing-title">Cigarettes, Inc. and the Tobacco Project</span>
-                <span class="writing-desc">History essay on corporate power, Hist 487</span>
-              </span>
-              <span class="writing-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://drive.google.com/open?id=1ruNukUmEPO_DwhH70AtCzZa9UBCdV-MH"
-              class="writing-row"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="writing-main">
-                <span class="writing-title">Mexico Monetary Policy Brief</span>
-                <span class="writing-desc">Macroeconomics policy writing</span>
-              </span>
-              <span class="writing-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-        </ul>
-      </section>
+  // Layer toggles
+  var boxes=[].slice.call(document.querySelectorAll('.layers input'));
+  function apply(){
+    boxes.forEach(function(b){
+      var s=document.querySelector('section[data-layer="'+b.dataset.layer+'"]');
+      if(s) s.hidden=!b.checked;
+    });
+  }
+  boxes.forEach(function(b){b.addEventListener('change',apply)});
+  document.getElementById('reset').addEventListener('click',function(){
+    boxes.forEach(function(b){b.checked=true});apply();
+  });
 
-      <section class="section" aria-labelledby="pm-heading">
-        <h2 class="section-label" id="pm-heading">Product Management</h2>
-        <article class="work-card">
-          <h3 class="card-title">Microsoft &times; MAP Foundation Fellowship: Xbox Play Anywhere</h3>
-          <div class="stats-row three" aria-label="Fellowship facts">
-            <div class="stat"><span class="stat-value">500+</span><span class="stat-label">applicants</span></div>
-            <div class="stat"><span class="stat-value">5</span><span class="stat-label">person team</span></div>
-            <div class="stat"><span class="stat-value">May&ndash;Sep 2026</span><span class="stat-label">fellowship</span></div>
-          </div>
-          <p class="card-body">Led customer pain-point research and competitive benchmarking across gaming platforms.</p>
-          <div class="card-links"><a href="https://drive.google.com/file/d/1BY4trhOrE7VrKtdAylDWcKwohi3ALk8b/view" class="card-link stretched-link" target="_blank" rel="noopener noreferrer">View slides <span aria-hidden="true">&rarr;</span></a></div>
-        </article>
-      </section>
-
-      <section class="section" aria-labelledby="more-heading">
-        <h2 class="section-label" id="more-heading">Also</h2>
-        <p class="note-row"><strong>NASA L&rsquo;SPACE, Financial Researcher</strong> (Aug 2026 to present). Team proposal; details withheld as confidential.</p>
-      </section>
-    </main>
-
-    <!-- 5. Footer -->
-    <footer class="site-footer">
-      <p> Portfolio, November 2026.</p>
-    </footer>
-  </div>
-
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var btn = document.getElementById("theme-toggle");
-      var mq = window.matchMedia("(prefers-color-scheme: dark)");
-
-      function activeTheme() {
-        var saved = root.getAttribute("data-theme");
-        if (saved === "dark" || saved === "light") return saved;
-        return mq.matches ? "dark" : "light";
-      }
-
-      function syncLabel() {
-        var isDark = activeTheme() === "dark";
-        btn.textContent = isDark ? "Light mode" : "Dark mode";
-        btn.setAttribute("aria-pressed", String(isDark));
-      }
-
-      try {
-        var stored = localStorage.getItem("theme");
-        if (stored === "dark" || stored === "light") {
-          root.setAttribute("data-theme", stored);
-        }
-      } catch (e) {}
-
-      syncLabel();
-
-      btn.addEventListener("click", function () {
-        var next = activeTheme() === "dark" ? "light" : "dark";
-        root.setAttribute("data-theme", next);
-        try {
-          localStorage.setItem("theme", next);
-        } catch (e) {}
-        syncLabel();
-      });
-
-      if (mq.addEventListener) {
-        mq.addEventListener("change", syncLabel);
-      }
-    })();
-  </script>
+  // Theme toggle
+  var root=document.documentElement;
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';
+  });
+})();
+</script>
 </body>
 </html>
